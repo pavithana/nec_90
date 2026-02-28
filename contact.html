@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Contact Us | Northern Engineering Consortium | Global Engineering Solutions</title>
+    <meta name="description" content="Contact Northern Engineering Consortium for premium engineering solutions. Get in touch with our global team for project inquiries, partnerships, and support.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        :root {
+            --primary: #1E3A8A;
+            --secondary: #3B82F6;
+            --accent: #10B981;
+        }
+        
+        /* HEADER STYLES - MATCHING CAREERS PAGE */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .nav-link {
+            position: relative;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background: rgba(30, 58, 138, 0.05);
+            color: #1E3A8A;
+        }
+        
+        .nav-link.active {
+            background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+        }
+        
+        .logo-img {
+            height: 55px;
+            width: auto;
+            max-width: 220px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-img:hover {
+            transform: scale(1.02);
+        }
+        
+        /* MOBILE MENU - MATCHING CAREERS PAGE */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .mobile-menu.open {
+            max-height: 600px;
+        }
+        
+        /* CONTACT HERO - SAME HEIGHT AS ABOUT PAGE */
+        .contact-hero {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.9) 0%, rgba(37, 99, 235, 0.8) 100%), url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            padding-top: 120px;
+            padding-bottom: 80px;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-hero {
+                background-attachment: scroll;
+                padding-top: 100px;
+                padding-bottom: 60px;
+            }
+        }
+        
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* BUTTON STYLES */
+        .hero-btn-primary {
+            background: linear-gradient(135deg, #3B82F6 0%, #1E40AF 100%);
+            color: white;
+            font-weight: 600;
+            padding: 16px 32px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(30, 64, 175, 0.3);
+            transition: all 0.3s ease;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 40;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(30, 64, 175, 0.4);
+        }
+        
+        .hero-btn-secondary {
+            background: transparent;
+            color: white;
+            font-weight: 600;
+            padding: 14px 30px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 40;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+        }
+        
+        /* RESPONSIVE STYLES - ENHANCED FOR BETTER MOBILE */
+        @media (max-width: 768px) {
+            .contact-hero h1 {
+                font-size: 2.5rem !important;
+                line-height: 1.2 !important;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.125rem !important;
+                line-height: 1.6 !important;
+            }
+            
+            .hero-buttons-container {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .hero-btn-primary,
+            .hero-btn-secondary {
+                width: 100%;
+                max-width: 100%;
+                padding: 14px 20px;
+                margin-bottom: 10px;
+            }
+            
+            .section-title {
+                font-size: 1.75rem !important;
+                line-height: 1.3 !important;
+            }
+            
+            .modern-card {
+                padding: 1.5rem !important;
+            }
+            
+            /* Contact grid layout */
+            .contact-grid {
+                grid-template-columns: 1fr !important;
+                gap: 1rem !important;
+            }
+            
+            /* Form adjustments */
+            .contact-form-grid {
+                grid-template-columns: 1fr !important;
+                gap: 1rem !important;
+            }
+            
+            /* Office cards */
+            .office-grid {
+                grid-template-columns: 1fr !important;
+            }
+            
+            /* Social links grid */
+            .social-grid {
+                grid-template-columns: 1fr 1fr !important;
+            }
+            
+            /* FAQ items */
+            .faq-item {
+                padding: 1rem !important;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .contact-hero h1 {
+                font-size: 2rem !important;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem !important;
+            }
+            
+            .section-title {
+                font-size: 1.5rem !important;
+            }
+            
+            .social-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+        
+        /* LOGO FALLBACK */
+        .logo-fallback {
+            height: 55px;
+            width: 180px;
+            background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding: 0 15px;
+        }
+        
+        /* ANIMATIONS */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .slide-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .slide-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* MODERN CARD */
+        .modern-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .modern-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* CONTACT INFO BACKGROUND */
+        .contact-info-bg {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.95) 0%, rgba(30, 58, 138, 0.9) 100%), url('https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* GRADIENT TEXT */
+        .gradient-text {
+            background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* CONTACT FORM STYLES */
+        .form-input {
+            transition: all 0.3s ease;
+            border: 2px solid #e2e8f0;
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+        
+        .form-input:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            outline: none;
+        }
+        
+        .form-input.error {
+            border-color: #ef4444;
+        }
+        
+        /* EMAIL ADDRESS FIX */
+        .email-address {
+            word-break: break-all;
+            overflow-wrap: break-word;
+            max-width: 100%;
+        }
+        
+        /* MAP CONTAINER */
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            height: 400px;
+        }
+        
+        /* STICKY NAV */
+        .sticky-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+        }
+        
+        /* Add margin to all sections to prevent overlap */
+        section {
+            scroll-margin-top: 100px;
+        }
+        
+        /* APPLICATION MODAL STYLES (FROM CAREERS PAGE) */
+        .application-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        /* SUCCESS/ERROR MESSAGES */
+        .message-alert {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 1000;
+            max-width: 400px;
+            transform: translateX(500px);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .message-alert.show {
+            transform: translateX(0);
+        }
+        
+        /* SHAKE ANIMATION */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        /* COUNTER ANIMATION */
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        /* FLOATING ANIMATION */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* FAQ STYLES */
+        .faq-question {
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: rgba(59, 130, 246, 0.05);
+        }
+        
+        /* NEW: FOOTER STYLES FROM CAREERS PAGE */
+        .modern-footer {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .modern-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+        
+        .footer-link {
+            position: relative;
+            padding-left: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            padding-left: 8px;
+            color: white;
+        }
+        
+        .footer-link::before {
+            content: '→';
+            position: absolute;
+            left: -10px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-link:hover::before {
+            left: 0;
+            opacity: 1;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .social-icon:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(30, 58, 138, 0.3);
+        }
+        
+        .footer-logo-img {
+            height: 50px;
+            width: auto;
+            max-width: 200px;
+            object-fit: contain;
+        }
+        
+        .footer-logo-fallback {
+            display: none;
+            height: 50px;
+            width: auto;
+            background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+            border-radius: 6px;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            padding: 0 12px;
+            font-size: 12px;
+            text-align: center;
+        }
+        
+        /* NEW: MODAL STYLES FROM CAREERS PAGE */
+        .policy-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            overflow-y: auto;
+            padding: 1rem;
+        }
+        
+        .policy-modal.active {
+            display: flex;
+            opacity: 1;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .policy-modal .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+        
+        .policy-modal.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+        
+        .policy-modal .modal-header {
+            background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+            color: white;
+            padding: 1.75rem 2rem 1.5rem;
+            border-radius: 20px 20px 0 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .policy-modal .modal-header h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            line-height: 1.3;
+        }
+        
+        .policy-modal .modal-subtitle {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        
+        .policy-modal .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.25rem;
+            z-index: 101;
+        }
+        
+        .policy-modal .modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg) scale(1.1);
+        }
+        
+        .policy-modal .modal-body {
+            padding: 2.5rem 2rem;
+        }
+        
+        .policy-date {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            padding: 1.25rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border-left: 4px solid #3B82F6;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .policy-date i {
+            color: #3B82F6;
+            font-size: 1.25rem;
+        }
+        
+        .policy-date p {
+            margin: 0;
+            color: #475569;
+            font-weight: 500;
+        }
+        
+        .policy-section {
+            margin-bottom: 2.5rem;
+            scroll-margin-top: 120px;
+        }
+        
+        .policy-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .policy-section h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1E3A8A;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+        }
+        
+        .policy-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, #3B82F6, #10B981);
+        }
+        
+        .policy-section p {
+            color: #475569;
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+            font-size: 1.05rem;
+        }
+        
+        .policy-section ul, .policy-section ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+        
+        .policy-section li {
+            color: #475569;
+            line-height: 1.7;
+            margin-bottom: 0.75rem;
+            padding-left: 0.5rem;
+            font-size: 1.05rem;
+        }
+        
+        .policy-section strong {
+            color: #1E293B;
+            font-weight: 600;
+        }
+        
+        .policy-highlight {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(16, 185, 129, 0.05));
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #3B82F6;
+            margin: 1.5rem 0;
+        }
+        
+        .contact-info-box {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            padding: 1.75rem;
+            border-radius: 16px;
+            margin-top: 2rem;
+            border: 1px solid rgba(30, 58, 138, 0.1);
+        }
+        
+        .contact-info-box h4 {
+            color: #1E3A8A;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        /* Modal Links */
+        .modal-link {
+            color: #3B82F6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 1px dotted transparent;
+        }
+        
+        .modal-link:hover {
+            color: #1E3A8A;
+            border-bottom: 1px dotted #3B82F6;
+        }
+        
+        /* Mobile Responsive Modal Styles */
+        @media (max-width: 768px) {
+            .application-modal {
+                padding: 10px;
+            }
+            
+            .modal-content {
+                max-height: 95vh;
+            }
+            
+            .policy-modal {
+                padding: 0.75rem;
+                align-items: flex-start;
+                padding-top: 2rem;
+            }
+            
+            .policy-modal .modal-content {
+                max-height: 95vh;
+                border-radius: 16px;
+            }
+            
+            .policy-modal .modal-header {
+                padding: 1.5rem 1.5rem 1.25rem;
+                position: relative;
+            }
+            
+            .policy-modal .modal-header h2 {
+                font-size: 1.5rem;
+                padding-right: 2rem;
+            }
+            
+            .policy-modal .modal-subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .policy-modal .modal-close {
+                top: 1.25rem;
+                right: 1.25rem;
+                width: 36px;
+                height: 36px;
+                font-size: 1.1rem;
+            }
+            
+            .policy-modal .modal-body {
+                padding: 1.75rem 1.5rem;
+            }
+            
+            .policy-date {
+                padding: 1rem 1.25rem;
+                margin-bottom: 1.75rem;
+            }
+            
+            .policy-section {
+                margin-bottom: 2rem;
+            }
+            
+            .policy-section h3 {
+                font-size: 1.2rem;
+                margin-bottom: 1rem;
+                padding-bottom: 0.5rem;
+            }
+            
+            .policy-section p, .policy-section li {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+            
+            .policy-section ul, .policy-section ol {
+                margin-left: 1.25rem;
+            }
+            
+            .contact-info-box {
+                padding: 1.5rem;
+            }
+            
+            /* Footer Mobile */
+            .modern-footer .grid-cols-4 {
+                grid-template-columns: 1fr !important;
+                gap: 30px;
+            }
+            
+            .footer-logo-img {
+                height: 40px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .policy-modal {
+                padding: 0.5rem;
+                padding-top: 1.5rem;
+            }
+            
+            .policy-modal .modal-header {
+                padding: 1.25rem 1.25rem 1rem;
+            }
+            
+            .policy-modal .modal-header h2 {
+                font-size: 1.35rem;
+            }
+            
+            .policy-modal .modal-body {
+                padding: 1.5rem 1.25rem;
+            }
+            
+            .policy-section h3 {
+                font-size: 1.15rem;
+            }
+            
+            .policy-section p, .policy-section li {
+                font-size: 0.95rem;
+            }
+        }
+        
+        /* Modal Scrollbar Styling */
+        .policy-modal .modal-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .policy-modal .modal-content::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        
+        .policy-modal .modal-content::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #3B82F6, #10B981);
+            border-radius: 4px;
+        }
+        
+        .policy-modal .modal-content::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #2563EB, #059669);
+        }
+
+        /* Force footer policy links to stay on one line on mobile */
+@media (max-width: 768px) {
+    [data-modal] {
+        white-space: nowrap !important;
+        display: inline-block !important;
+        margin: 0 8px !important;
+    }
+    
+    /* For the container */
+    .modern-footer .border-t > div:last-child > div:last-child {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        white-space: nowrap !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding-bottom: 4px !important;
+    }
+}
+    </style>
+</head>
+<body class="text-gray-800">
+    <!-- HEADER - MATCHING CAREERS PAGE STYLE -->
+      <header class="sticky-nav fixed top-0 left-0 w-full z-50 glass-nav">
+        <div class="container mx-auto px-4 sm:px-6 py-3">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 hover-lift">
+                    <div class="logo-container">
+                        <img src="logo .png" alt="Northern Engineering Consortium Logo" 
+                             class="logo-img"
+                             onerror="this.style.display='none'; document.getElementById('header-logo-fallback').style.display='flex';">
+                        <div id="header-logo-fallback" class="logo-fallback hidden">
+                            <span>NEC Engineering</span>
+                        </div>
+                    </div>
+                    
+                    <div class="hidden lg:block">
+                        <h1 class="text-lg font-bold text-gray-900">Northern Engineering Consortium</h1>
+                        <p class="text-xs text-gray-500">Private Limited</p>
+                    </div>
+                </div>
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:block">
+                    <ul class="flex space-x-1">
+                        <li><a href="index.html" class="nav-link text-sm font-medium text-gray-600">Home</a></li>
+                        <li><a href="about.html" class="nav-link text-sm font-medium text-gray-600">About Us</a></li>
+                        <li><a href="divisions.html" class="nav-link text-sm font-medium text-gray-600">Divisions</a></li>
+                        <li><a href="projects.html" class="nav-link text-sm font-medium text-gray-600">Projects</a></li>
+                        <li><a href="careers.html" class="nav-link text-sm font-medium text-gray-600">Careers</a></li>
+                        <li><a href="contact.html" class="nav-link active text-sm font-medium">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-blue-900 z-50">
+                    <div class="w-8 h-8 flex flex-col justify-center space-y-1.5">
+                        <span class="block w-6 h-0.5 bg-blue-900 transition-transform"></span>
+                        <span class="block w-6 h-0.5 bg-blue-900 transition-opacity"></span>
+                        <span class="block w-6 h-0.5 bg-blue-900 transition-transform"></span>
+                    </div>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="mobile-menu md:hidden mt-4 bg-white rounded-xl shadow-2xl border border-gray-100">
+                <div class="p-6 space-y-1">
+                    <div class="flex items-center space-x-4 pb-4 mb-4 border-b border-gray-100">
+                        <img src="logo .png" alt="Logo" class="h-10 w-auto"
+                             onerror="this.style.display='none'; document.getElementById('mobile-logo-fallback').style.display='flex';">
+                        
+                        <div id="mobile-logo-fallback" class="logo-fallback" style="height: 40px; font-size: 12px; display: none;">
+                            NEC
+                        </div>
+                        
+                        <div>
+                            <h2 class="text-base font-bold text-gray-900">Northern Engineering Consortium</h2>
+                            <p class="text-xs text-gray-500">Private Limited</p>
+                        </div>
+                    </div>
+                    <a href="index.html" class="block px-4 py-3 text-gray-600 font-medium hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-all">Home</a>
+                    <a href="about.html" class="block px-4 py-3 text-gray-600 font-medium hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-all">About Us</a>
+                    <a href="divisions.html" class="block px-4 py-3 text-gray-600 font-medium hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-all">Divisions</a>
+                    <a href="projects.html" class="block px-4 py-3 text-gray-600 font-medium hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-all">Projects</a>
+                    <a href="careers.html" class="block px-4 py-3 text-gray-600 font-medium hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-all">Careers</a>
+                    <a href="contact.html" class="block px-4 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-medium rounded-lg text-center mt-4">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTACT HERO SECTION (SAME HEIGHT AS ABOUT PAGE) -->
+    <section class="contact-hero">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center fade-up">
+                <br>
+                <br>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                    Connect With
+                    <span class="text-yellow-300">Engineering Excellence</span>
+                </h1>
+            </br>
+            
+            </div>
+                <p class="text-xl text-blue-100 mb-8 leading-relaxed hero-subtitle">
+                    Reach out to our global engineering team. Whether you have a project inquiry, partnership opportunity, or need technical support, we're here to help transform your vision into reality.
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-4 mt-6">
+                    <div class="glass-effect rounded-xl px-6 py-3">
+                        <p class="text-white text-sm md:text-base">
+                            <i class="fas fa-headset text-yellow-300 mr-2"></i>
+                            <span class="font-bold">24/7</span> Support
+                        </p>
+                    </div>
+                    <div class="glass-effect rounded-xl px-6 py-3">
+                        <p class="text-white text-sm md:text-base">
+                            <i class="fas fa-clock text-yellow-300 mr-2"></i>
+                            <span class="font-bold">2hr</span> Response Time
+                        </p>
+                    </div>
+                    <div class="glass-effect rounded-xl px-6 py-3">
+                        <p class="text-white text-sm md:text-base">
+                            <i class="fas fa-globe text-yellow-300 mr-2"></i>
+                            <span class="font-bold">5</span> Continents
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Hero Buttons -->
+                <div class="hero-buttons-container flex flex-col sm:flex-row justify-center gap-4 mt-8">
+                    <a href="#contact-form" class="hero-btn-primary">
+                        <span class="flex items-center justify-center">
+                            Send Message
+                            <i class="fas fa-paper-plane ml-3"></i>
+                        </span>
+                    </a>
+                    <a href="#offices" class="hero-btn-secondary">
+                        <span class="flex items-center justify-center">
+                            Find Office
+                            <i class="fas fa-map-marker-alt ml-3"></i>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GLOBAL OFFICES SECTION -->
+    <section id="offices" class="py-16 md:py-24 bg-white relative">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 md:mb-20 fade-in">
+                <div class="inline-flex items-center space-x-3 mb-4 md:mb-6">
+                    <div class="h-1 w-12 md:w-16 bg-gradient-to-r from-blue-600 to-blue-400 rounded-full"></div>
+                    <span class="text-xs md:text-sm font-semibold text-blue-600 uppercase tracking-wider">Global Presence</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 md:mb-6 leading-tight section-title">
+                    Our Offices
+                    <span class="block gradient-text">Worldwide</span>
+                </h2>
+                <p class="text-base md:text-lg text-gray-600 max-w-3xl mx-auto">Connect with our engineering teams across five continents for localized expertise and global perspective.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 office-grid">
+                <!-- Head Office -->
+                <div class="modern-card fade-in slide-left">
+                    <div class="flex items-center mb-6 md:mb-8">
+                        <div class="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-blue-600 to-blue-400 rounded-lg md:rounded-xl flex items-center justify-center mr-4 md:mr-6">
+                            <i class="fas fa-building text-white text-xl md:text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-2">Global Headquarters</h3>
+                            <div class="h-1 w-12 md:w-16 bg-gradient-to-r from-blue-600 to-blue-400 rounded-full"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4 md:space-y-6 mb-6 md:mb-8">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-blue-600 mt-1 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-700 mb-1">Address</h4>
+                                <p class="text-gray-600">124 Engineering Plaza<br>Industrial Zone<br>Northern City 10001</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-blue-600 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-700 mb-1">Phone</h4>
+                                <p class="text-gray-600">+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-blue-600 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-700 mb-1">Email</h4>
+                                <a href="mailto:info@northernengineering.com" class="text-blue-600 hover:underline email-address block">info@northernengineering.com</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-6 md:pt-8 border-t border-gray-100">
+                        <h4 class="font-bold text-gray-800 mb-3">Office Hours (EST)</h4>
+                        <p class="text-gray-600">Monday - Friday: 8:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 1:00 PM</p>
+                    </div>
+                </div>
+                
+                <!-- Asia-Pacific Office -->
+                <div class="modern-card fade-in" style="animation-delay: 0.1s;">
+                    <div class="flex items-center mb-6 md:mb-8">
+                        <div class="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-emerald-600 to-emerald-400 rounded-lg md:rounded-xl flex items-center justify-center mr-4 md:mr-6">
+                            <i class="fas fa-globe-asia text-white text-xl md:text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-2">Asia-Pacific Hub</h3>
+                            <div class="h-1 w-12 md:w-16 bg-gradient-to-r from-emerald-600 to-emerald-400 rounded-full"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4 md:space-y-6 mb-6 md:mb-8">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-emerald-600 mt-1 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-700 mb-1">Address</h4>
+                                <p class="text-gray-600">One Raffles Place, Tower 2<br>Singapore 048616</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-emerald-600 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-700 mb-1">Phone</h4>
+                                <p class="text-gray-600">+65 6789 0123</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-emerald-600 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-700 mb-1">Email</h4>
+                                <a href="mailto:apac@northernengineering.com" class="text-emerald-600 hover:underline email-address block">apac@northernengineering.com</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-6 md:pt-8 border-t border-gray-100">
+                        <h4 class="font-bold text-gray-800 mb-3">Office Hours (SGT)</h4>
+                        <p class="text-gray-600">Monday - Friday: 9:00 AM - 7:00 PM</p>
+                    </div>
+                </div>
+                
+                <!-- Europe Office -->
+                <div class="modern-card fade-in slide-right" style="animation-delay: 0.2s;">
+                    <div class="flex items-center mb-6 md:mb-8">
+                        <div class="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-purple-600 to-purple-400 rounded-lg md:rounded-xl flex items-center justify-center mr-4 md:mr-6">
+                            <i class="fas fa-landmark text-white text-xl md:text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-2">Europe Division</h3>
+                            <div class="h-1 w-12 md:w-16 bg-gradient-to-r from-purple-600 to-purple-400 rounded-full"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4 md:space-y-6 mb-6 md:mb-8">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-purple-600 mt-1 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-700 mb-1">Address</h4>
+                                <p class="text-gray-600">Friedrichstraße 68<br>10117 Berlin, Germany</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-purple-600 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-700 mb-1">Phone</h4>
+                                <p class="text-gray-600">+49 30 1234 5678</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-purple-600 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-700 mb-1">Email</h4>
+                                <a href="mailto:europe@northernengineering.com" class="text-purple-600 hover:underline email-address block">europe@northernengineering.com</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-6 md:pt-8 border-t border-gray-100">
+                        <h4 class="font-bold text-gray-800 mb-3">Office Hours (CET)</h4>
+                        <p class="text-gray-600">Monday - Friday: 8:30 AM - 5:30 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM & INFO SECTION -->
+    <section class="py-16 md:py-24 bg-gradient-to-b from-white to-blue-50/30 relative">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 contact-grid">
+                <!-- Contact Form -->
+                <div class="fade-in slide-left">
+                    <div class="modern-card">
+                        <div class="mb-6 md:mb-8">
+                            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">Send Us a Message</h2>
+                            <p class="text-gray-600">Fill out the form below and our engineering team will respond within 24 hours.</p>
+                        </div>
+                        
+                        <form id="contact-form" class="space-y-4 md:space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 contact-form-grid">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2" for="contact-name">Full Name *</label>
+                                    <input type="text" id="contact-name" name="name" required class="form-input">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2" for="contact-email">Email Address *</label>
+                                    <input type="email" id="contact-email" name="email" required class="form-input">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2" for="contact-phone">Phone Number</label>
+                                <input type="tel" id="contact-phone" name="phone" class="form-input">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2" for="contact-subject">Subject *</label>
+                                <select id="contact-subject" name="subject" required class="form-input">
+                                    <option value="">Select a subject</option>
+                                    <option value="project-inquiry">Project Inquiry</option>
+                                    <option value="partnership">Partnership Opportunity</option>
+                                    <option value="career">Career Opportunities</option>
+                                    <option value="technical-support">Technical Support</option>
+                                    <option value="general-question">General Question</option>
+                                    <option value="feedback">Feedback</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2" for="contact-message">Message *</label>
+                                <textarea id="contact-message" name="message" rows="4" required class="form-input" placeholder="Tell us about your project or inquiry..."></textarea>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <input type="checkbox" id="contact-privacy" name="privacy" required class="mt-1 mr-3">
+                                <label for="contact-privacy" class="text-gray-700 text-sm">
+                                    I agree to the <a href="#" class="text-blue-600 hover:underline modal-link" data-modal="privacy-policy-modal">Privacy Policy</a> and consent to Northern Engineering Consortium processing my personal data for contact purposes.
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="w-full hero-btn-primary">
+                                <span class="flex items-center justify-center">
+                                    Send Message
+                                    <i class="fas fa-paper-plane ml-3"></i>
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Contact Information -->
+                <div class="space-y-6 md:space-y-8 fade-in slide-right" style="animation-delay: 0.1s;">
+                    <!-- Map -->
+                    <div class="modern-card p-0 overflow-hidden">
+                        <div class="map-container">
+                            <div class="w-full h-full bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center">
+                                <div class="text-center text-white p-6">
+                                    <i class="fas fa-map-marked-alt text-4xl md:text-5xl mb-4"></i>
+                                    <h3 class="text-lg md:text-xl font-bold mb-2">Interactive Map</h3>
+                                    <p class="text-blue-100">Google Maps integration showing our global office locations</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Department Contacts -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+                        <div class="bg-white rounded-xl p-4 md:p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                            <h4 class="font-bold text-gray-800 mb-2">Sales & Business</h4>
+                            <p class="text-gray-600 text-sm mb-3">For project inquiries and partnerships</p>
+                            <a href="mailto:sales@northernengineering.com" class="text-blue-600 font-medium hover:underline email-address text-sm block">
+                                sales@northernengineering.com
+                            </a>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-4 md:p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                            <h4 class="font-bold text-gray-800 mb-2">Technical Support</h4>
+                            <p class="text-gray-600 text-sm mb-3">Engineering and IT assistance</p>
+                            <a href="mailto:support@northernengineering.com" class="text-blue-600 font-medium hover:underline email-address text-sm block">
+                                support@northernengineering.com
+                            </a>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-4 md:p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                            <h4 class="font-bold text-gray-800 mb-2">Careers & HR</h4>
+                            <p class="text-gray-600 text-sm mb-3">Job applications and recruitment</p>
+                            <a href="mailto:careers@northernengineering.com" class="text-blue-600 font-medium hover:underline email-address text-sm block">
+                                careers@northernengineering.com
+                            </a>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-4 md:p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                            <h4 class="font-bold text-gray-800 mb-2">Media & Press</h4>
+                            <p class="text-gray-600 text-sm mb-3">Press releases and media inquiries</p>
+                            <a href="mailto:press@northernengineering.com" class="text-blue-600 font-medium hover:underline email-address text-sm block">
+                                press@northernengineering.com
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT STATS SECTION -->
+    <section class="py-16 md:py-24 contact-info-bg relative">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
+                <!-- Stat 1 -->
+                <div class="glass-effect rounded-xl md:rounded-2xl p-6 md:p-8 lg:p-10 text-center fade-in">
+                    <div class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-3 md:mb-4">24/7</div>
+                    <p class="text-blue-100 text-base md:text-lg font-semibold mb-4 md:mb-6">Support Available</p>
+                    <div class="flex justify-center">
+                        <i class="fas fa-headset text-2xl md:text-3xl opacity-70"></i>
+                    </div>
+                </div>
+                
+                <!-- Stat 2 -->
+                <div class="glass-effect rounded-xl md:rounded-2xl p-6 md:p-8 lg:p-10 text-center fade-in" style="animation-delay: 0.1s;">
+                    <div class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-3 md:mb-4 counter" data-target="2">0</div>
+                    <p class="text-blue-100 text-base md:text-lg font-semibold mb-4 md:mb-6">Hour Response Time</p>
+                    <div class="flex justify-center">
+                        <i class="fas fa-clock text-2xl md:text-3xl opacity-70"></i>
+                    </div>
+                </div>
+                
+                <!-- Stat 3 -->
+                <div class="glass-effect rounded-xl md:rounded-2xl p-6 md:p-8 lg:p-10 text-center fade-in" style="animation-delay: 0.2s;">
+                    <div class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-3 md:mb-4 counter" data-target="5">0</div>
+                    <p class="text-blue-100 text-base md:text-lg font-semibold mb-4 md:mb-6">Continents Served</p>
+                    <div class="flex justify-center">
+                        <i class="fas fa-globe-americas text-2xl md:text-3xl opacity-70"></i>
+                    </div>
+                </div>
+                
+                <!-- Stat 4 -->
+                <div class="glass-effect rounded-xl md:rounded-2xl p-6 md:p-8 lg:p-10 text-center fade-in" style="animation-delay: 0.3s;">
+                    <div class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-3 md:mb-4">1500+</div>
+                    <p class="text-blue-100 text-base md:text-lg font-semibold mb-4 md:mb-6">Engineering Experts</p>
+                    <div class="flex justify-center">
+                        <i class="fas fa-users text-2xl md:text-3xl opacity-70"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL MEDIA & NEWSLETTER -->
+    <section class="py-16 md:py-24 bg-white relative">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 md:mb-20 fade-in">
+                <div class="inline-flex items-center space-x-3 mb-4 md:mb-6">
+                    <div class="h-1 w-12 md:w-16 bg-gradient-to-r from-blue-600 to-blue-400 rounded-full"></div>
+                    <span class="text-xs md:text-sm font-semibold text-blue-600 uppercase tracking-wider">Stay Connected</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 md:mb-6 leading-tight section-title">
+                    Connect With Our
+                    <span class="block gradient-text">Engineering Community</span>
+                </h2>
+                <p class="text-base md:text-lg text-gray-600 max-w-3xl mx-auto">Follow our journey and stay updated with the latest projects, innovations, and industry insights.</p>
+            </div>
+            
+            <!-- Social Media Links -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 social-grid mb-8 md:mb-12">
+                <a href="#" class="modern-card text-center hover:shadow-xl transition-all">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fab fa-linkedin-in text-white text-2xl md:text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-2">LinkedIn</h3>
+                    <p class="text-gray-600 text-sm">Professional Network</p>
+                    <div class="mt-4 text-blue-600 text-sm font-medium">Follow Us →</div>
+                </a>
+                
+                <a href="#" class="modern-card text-center hover:shadow-xl transition-all">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-r from-blue-300 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fab fa-twitter text-white text-2xl md:text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-2">Twitter</h3>
+                    <p class="text-gray-600 text-sm">Latest Updates</p>
+                    <div class="mt-4 text-blue-600 text-sm font-medium">Follow Us →</div>
+                </a>
+                
+                <a href="#" class="modern-card text-center hover:shadow-xl transition-all">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-r from-blue-500 to-blue-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fab fa-facebook-f text-white text-2xl md:text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-2">Facebook</h3>
+                    <p class="text-gray-600 text-sm">Community</p>
+                    <div class="mt-4 text-blue-600 text-sm font-medium">Like Us →</div>
+                </a>
+                
+                <a href="#" class="modern-card text-center hover:shadow-xl transition-all">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-r from-red-500 to-red-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fab fa-youtube text-white text-2xl md:text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-2">YouTube</h3>
+                    <p class="text-gray-600 text-sm">Project Videos</p>
+                    <div class="mt-4 text-blue-600 text-sm font-medium">Subscribe →</div>
+                </a>
+            </div>
+            
+            <!-- Newsletter -->
+            <div class="modern-card bg-gradient-to-r from-blue-50 to-cyan-50 text-center fade-in">
+                <div class="max-w-2xl mx-auto">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-newspaper text-white text-2xl md:text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">Subscribe to Our Newsletter</h3>
+                    <p class="text-gray-600 mb-6">Get the latest engineering insights, project updates, and industry news delivered to your inbox.</p>
+                    
+                    <form class="flex flex-col sm:flex-row gap-3 md:gap-4 max-w-md mx-auto">
+                        <input type="email" placeholder="Your email address" class="flex-1 px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button type="submit" class="bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold py-3 px-6 md:px-8 rounded-lg hover:shadow-lg transition-all">
+                            Subscribe
+                        </button>
+                    </form>
+                    
+                    <p class="text-gray-500 text-sm mt-4">We respect your privacy. Unsubscribe at any time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="py-16 md:py-24 bg-gradient-to-b from-white to-gray-50/50 relative">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-8 md:mb-12 fade-in">
+                    <div class="inline-flex items-center space-x-3 mb-4 md:mb-6">
+                        <div class="h-1 w-12 md:w-16 bg-gradient-to-r from-blue-600 to-blue-400 rounded-full"></div>
+                        <span class="text-xs md:text-sm font-semibold text-blue-600 uppercase tracking-wider">FAQ</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Contact Frequently Asked Questions</h2>
+                    <p class="text-gray-600">Common questions about getting in touch with our engineering team.</p>
+                </div>
+                
+                <div class="space-y-4 md:space-y-6">
+                    <!-- FAQ 1 -->
+                    <div class="modern-card faq-item fade-in">
+                        <button class="faq-question w-full text-left flex justify-between items-center">
+                            <h3 class="text-lg md:text-xl font-medium text-gray-800">What's the best way to contact your engineering team?</h3>
+                            <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                        </button>
+                        <div class="faq-answer mt-4 pt-4 border-t border-gray-100 hidden">
+                            <p class="text-gray-600">For technical inquiries, please email <strong>engineering@northernengineering.com</strong> with specific project details. For urgent matters, call our 24/7 engineering hotline at <strong>+1 (555) TECH-SUPPORT</strong>.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 2 -->
+                    <div class="modern-card faq-item fade-in" style="animation-delay: 0.1s;">
+                        <button class="faq-question w-full text-left flex justify-between items-center">
+                            <h3 class="text-lg md:text-xl font-medium text-gray-800">Do you offer on-site consultations?</h3>
+                            <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                        </button>
+                        <div class="faq-answer mt-4 pt-4 border-t border-gray-100 hidden">
+                            <p class="text-gray-600">Yes, we offer complimentary initial consultations for projects exceeding $100,000 in value. Our engineering team can visit your site for assessments. Contact our sales team to schedule a site visit.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 3 -->
+                    <div class="modern-card faq-item fade-in" style="animation-delay: 0.2s;">
+                        <button class="faq-question w-full text-left flex justify-between items-center">
+                            <h3 class="text-lg md:text-xl font-medium text-gray-800">What information should I include in my project inquiry?</h3>
+                            <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                        </button>
+                        <div class="faq-answer mt-4 pt-4 border-t border-gray-100 hidden">
+                            <p class="text-gray-600">Please include: Project scope, budget range, timeline, location, any existing plans/drawings, and specific engineering challenges. The more details you provide, the better we can assist you.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- FAQ 4 -->
+                    <div class="modern-card faq-item fade-in" style="animation-delay: 0.3s;">
+                        <button class="faq-question w-full text-left flex justify-between items-center">
+                            <h3 class="text-lg md:text-xl font-medium text-gray-800">How can I request a quote for engineering services?</h3>
+                            <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                        </button>
+                        <div class="faq-answer mt-4 pt-4 border-t border-gray-100 hidden">
+                            <p class="text-gray-600">Submit detailed project requirements through our contact form or email <strong>quotes@northernengineering.com</strong>. Our team typically provides initial quotes within 3-5 business days after reviewing project specifications.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="py-16 md:py-24 relative overflow-hidden bg-gradient-to-r from-blue-600 to-blue-800">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center fade-in">
+                <h2 class="text-3xl md:text-5xl lg:text-6xl font-black text-white mb-6 md:mb-8 leading-tight">
+                    <span class="block">Start Your Engineering</span>
+                    <span class="text-white">Project Today</span>
+                </h2>
+                
+                <p class="text-lg md:text-xl text-blue-100 mb-8 md:mb-12 max-w-2xl mx-auto leading-relaxed">
+                    Partner with Northern Engineering Consortium to transform your vision into sustainable, innovative engineering solutions.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4 md:gap-6">
+                    <a href="#contact-form" class="hero-btn-primary">
+                        <span class="flex items-center justify-center">
+                            Get in Touch
+                            <i class="fas fa-envelope ml-3"></i>
+                        </span>
+                    </a>
+                    <a href="tel:+15551234567" class="hero-btn-secondary">
+                        <span class="flex items-center justify-center">
+                            Call Now
+                            <i class="fas fa-phone ml-3"></i>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODERN FOOTER WITH MODALS (EXACTLY LIKE CAREERS PAGE) -->
+    <footer id="contact" class="modern-footer text-gray-300 pt-16 pb-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-4 hover-lift">
+                        <img src="logo .png" alt="Northern Engineering Consortium Logo" class="footer-logo-img"
+                             onerror="this.style.display='none'; document.getElementById('footer-logo-fallback').style.display='flex';">
+                        
+                        <div id="footer-logo-fallback" class="footer-logo-fallback" style="display: none;">
+                            NEC
+                        </div>
+                        
+                        <div>
+                            <h2 class="text-lg font-bold text-white">Northern Engineering Consortium</h2>
+                            <p class="text-sm text-gray-400">Private Limited</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Pioneering integrated engineering solutions since 1978. Transforming visions into sustainable infrastructure across five continents.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="social-icon hover-lift">
+                            <i class="fab fa-linkedin-in text-lg"></i>
+                        </a>
+                        <a href="#" class="social-icon hover-lift">
+                            <i class="fab fa-twitter text-lg"></i>
+                        </a>
+                        <a href="#" class="social-icon hover-lift">
+                            <i class="fab fa-facebook-f text-lg"></i>
+                        </a>
+                        <a href="#" class="social-icon hover-lift">
+                            <i class="fab fa-youtube text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-6 pb-2 border-b border-gray-800">Quick Links</h3>
+                    <ul class="space-y-4">
+                        <li><a href="index.html" class="footer-link text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="about.html" class="footer-link text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="divisions.html" class="footer-link text-gray-400 hover:text-white">Our Divisions</a></li>
+                        <li><a href="projects.html" class="footer-link text-gray-400 hover:text-white">Projects</a></li>
+                        <li><a href="careers.html" class="footer-link text-gray-400 hover:text-white">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-6 pb-2 border-b border-gray-800">Services</h3>
+                    <ul class="space-y-4">
+                        <li><a href="divisions.html#mep-maintenance" class="footer-link text-gray-400 hover:text-white">MEP & Maintenance</a></li>
+                        <li><a href="divisions.html#construction-civil" class="footer-link text-gray-400 hover:text-white">Construction & Civil</a></li>
+                        <li><a href="divisions.html#agriculture-agro" class="footer-link text-gray-400 hover:text-white">Agriculture & Agro-Solution</a></li>
+                        <li><a href="divisions.html#energy-sustainable" class="footer-link text-gray-400 hover:text-white">Energy & Sustainable Solutions</a></li>
+                                                <li><a href="divisions.html#information-technology" class="footer-link text-gray-400 hover:text-white">Information Technology</a></li>
+
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-6 pb-2 border-b border-gray-800">Contact Info</h3>
+                    <ul class="space-y-5">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt mt-1 text-blue-400"></i>
+                            <span class="text-gray-400 text-sm">124 Engineering Plaza, Industrial Zone, Northern City 10001</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-blue-400"></i>
+                            <span class="text-gray-400 text-sm">+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-blue-400"></i>
+                            <span class="text-gray-400 text-sm">info@northernengineering.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                    <p class="text-gray-500 text-sm">
+                        &copy; 2023 Northern Engineering Consortium (Private) Limited. All rights reserved.
+                        <span class="block md:inline mt-1 md:mt-0 md:ml-2">Registration No:PV-00213709</span>
+                    </p>
+                    <div class="flex space-x-6 text-sm text-gray-500">
+                        <a href="#" class="modal-link hover:text-gray-300 transition-colors" data-modal="privacy-policy-modal">Privacy Policy</a>
+                        <a href="#" class="modal-link hover:text-gray-300 transition-colors" data-modal="terms-modal">Terms of Service</a>
+                        <a href="#" class="modal-link hover:text-gray-300 transition-colors" data-modal="cookie-policy-modal">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS FOR POLICIES (EXACTLY LIKE CAREERS PAGE) -->
+    
+    <!-- Privacy Policy Modal -->
+    <div id="privacy-policy-modal" class="policy-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Privacy Policy</h2>
+                <p class="modal-subtitle">Northern Engineering Consortium Pvt Ltd</p>
+                <button class="modal-close" onclick="closeModal('privacy-policy-modal')" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="policy-date">
+                    <i class="fas fa-calendar-alt"></i>
+                    <p><strong>Last updated:</strong> 07 January 2026</p>
+                </div>
+                
+                <div class="policy-section">
+                    <p>Northern Engineering Consortium Pvt Ltd ("we", "our", or "us") operates the website <strong>northernsustain.com</strong> and is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your personal information in accordance with the applicable laws of Sri Lanka.</p>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>1. Information We Collect</h3>
+                    <p>We may collect the following information when you interact with us or visit our website:</p>
+                    <ul>
+                        <li>Name, email address, phone number, postal address</li>
+                        <li>Company or organization details</li>
+                        <li>Messages or inquiries sent through forms or email</li>
+                        <li>IP address, browser type, and basic website usage data through cookies</li>
+                    </ul>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>2. How We Use Your Information</h3>
+                    <p>Your information may be used for the following purposes:</p>
+                    <ul>
+                        <li>To provide, operate, and manage our engineering and consultancy services</li>
+                        <li>To communicate regarding inquiries, quotations, and projects</li>
+                        <li>To improve our website and customer support</li>
+                        <li>To comply with legal and regulatory obligations in Sri Lanka</li>
+                    </ul>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>3. Sharing of Information</h3>
+                    <p>We do <strong>not sell, rent, or trade</strong> your personal information.</p>
+                    <p>We may share information with:</p>
+                    <ul>
+                        <li>Trusted service providers working on our behalf</li>
+                        <li>Regulatory or legal authorities, if required by law</li>
+                    </ul>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>4. Cookies</h3>
+                    <p>Our website may use cookies to enhance your browsing experience and analyze traffic.</p>
+                    <p>You may disable cookies through your browser settings; however, some features may not function properly.</p>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>5. Data Security</h3>
+                    <p>We implement reasonable technical and organizational safeguards to protect your personal information. However, no internet-based method of data transmission is completely secure.</p>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>6. Your Rights</h3>
+                    <p>Subject to applicable law, you may request:</p>
+                    <ul>
+                        <li>Access to your personal data</li>
+                        <li>Correction of inaccurate data</li>
+                        <li>Deletion of certain data</li>
+                        <li>Withdrawal of consent for marketing communications</li>
+                    </ul>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>7. Third-Party Websites</h3>
+                    <p>Our website may include links to third-party websites. We are not responsible for their privacy policies or practices.</p>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>8. Data Retention</h3>
+                    <p>We retain personal information only for as long as necessary to fulfill the purposes outlined in this Privacy Policy, comply with legal obligations, resolve disputes, and enforce agreements. When personal data is no longer required, it will be securely deleted or anonymized.</p>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>9. Changes to This Privacy Policy</h3>
+                    <p>We may update this Privacy Policy periodically. Changes will be posted on <strong>northernsustain.com</strong> with a revised "Last updated" date.</p>
+                </div>
+                
+                <div class="contact-info-box">
+                    <h4>Contact Us</h4>
+                    <p>For privacy-related inquiries, please contact:</p>
+                    <p><strong>Northern Engineering Consortium Pvt Ltd</strong><br>
+                    Website: northernsustain.com<br>
+                    Sri Lanka</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div id="terms-modal" class="policy-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Terms & Conditions</h2>
+                <p class="modal-subtitle">Northern Engineering Consortium Pvt Ltd</p>
+                <button class="modal-close" onclick="closeModal('terms-modal')" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="policy-date">
+                    <i class="fas fa-calendar-alt"></i>
+                    <p><strong>Last updated:</strong> 07 January 2026</p>
+                </div>
+                
+                <div class="policy-section">
+                    <p>These Terms & Conditions govern the use of <strong>northernsustain.com</strong> and the services provided by Northern Engineering Consortium Pvt Ltd in Sri Lanka. By accessing or using our website, you agree to be bound by these Terms.</p>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>1. Use of Website</h3>
+                    <p>You agree to use our website lawfully and not to:</p>
+                    <ul>
+                        <li>Engage in fraudulent or harmful activities</li>
+                        <li>Upload or transmit malicious software</li>
+                        <li>Copy or misuse website content</li>
+                    </ul>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>2. Services</h3>
+                    <p>Northern Engineering Consortium Pvt Ltd provides engineering, construction, energy, sustainability, consultancy, and related professional services. Specific service scope, timelines, and pricing will be defined in written quotations, proposals, or agreements.</p>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>3. Intellectual Property</h3>
+                    <p>All text, graphics, logos, photos, and other content on <strong>northernsustain.com</strong> are the property of Northern Engineering Consortium Pvt Ltd. Reproduction or distribution without written permission is prohibited.</p>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>4. Quotations, Orders, and Payments</h3>
+                    <ul>
+                        <li>All quotations are valid for the period stated in the quotation document</li>
+                        <li>Work will commence upon written confirmation and agreed payment terms</li>
+                        <li>Delayed payments may result in suspension of services or additional charges as permitted by law</li>
+                    </ul>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>5. Limitation of Liability</h3>
+                    <p>To the maximum extent permitted by Sri Lankan law, we shall not be liable for:</p>
+                    <ul>
+                        <li>Indirect or consequential loss or damage</li>
+                        <li>Business interruption, loss of data, or profit loss</li>
+                        <li>Issues arising from third-party websites linked from ours</li>
+                    </ul>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>6. Disclaimer of Warranties</h3>
+                    <p>The website and its content are provided on an "as is" and "as available" basis. While we strive to keep information accurate and up to date, we do not warrant that the website will be uninterrupted, error-free, secure, or free of viruses or other harmful components.</p>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>7. User Information Accuracy</h3>
+                    <p>You are responsible for ensuring that any information you submit through our website is accurate, complete, and lawful. We shall not be responsible for any consequences arising from incorrect or misleading information provided by users.</p>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>8. Force Majeure</h3>
+                    <p>We shall not be liable for any failure or delay in performance caused by events beyond our reasonable control, including but not limited to natural disasters, power failures, labor disputes, government actions, pandemics, or internet service disruptions.</p>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>9. Termination</h3>
+                    <p>We reserve the right to restrict or terminate website access and service provision in case of misuse or violation of these Terms.</p>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>10. Governing Law and Jurisdiction</h3>
+                    <p>These Terms & Conditions are governed by the laws of Sri Lanka.</p>
+                    <p>Any disputes will be subject to the jurisdiction of the courts of Sri Lanka.</p>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>11. Changes to Terms</h3>
+                    <p>We may revise these Terms & Conditions at any time. Continued use of our website after changes indicates acceptance of the updated Terms.</p>
+                </div>
+                
+                <div class="contact-info-box">
+                    <h4>Contact Information</h4>
+                    <p>For questions regarding these Terms & Conditions, please contact:</p>
+                    <p><strong>Northern Engineering Consortium Pvt Ltd</strong><br>
+                    Website: northernsustain.com<br>
+                    Sri Lanka</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Policy Modal -->
+    <div id="cookie-policy-modal" class="policy-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cookie Policy</h2>
+                <p class="modal-subtitle">Northern Engineering Consortium Pvt Ltd</p>
+                <button class="modal-close" onclick="closeModal('cookie-policy-modal')" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="policy-date">
+                    <i class="fas fa-calendar-alt"></i>
+                    <p><strong>Last updated:</strong> 07 January 2026</p>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>What Are Cookies?</h3>
+                    <p>Cookies are small text files that are placed on your device when you visit our website. They help us provide you with a better experience by remembering your preferences and understanding how you use our site.</p>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>How We Use Cookies</h3>
+                    <p>We use cookies for the following purposes:</p>
+                    <ul>
+                        <li><strong>Essential Cookies:</strong> Necessary for the website to function properly</li>
+                        <li><strong>Analytics Cookies:</strong> Help us understand how visitors interact with our website</li>
+                        <li><strong>Preference Cookies:</strong> Remember your settings and preferences</li>
+                    </ul>
+                </div>
+                
+                <div class="policy-highlight">
+                    <p><strong>Important:</strong> By continuing to use our website, you consent to our use of cookies as described in this policy. You can manage your cookie preferences through your browser settings.</p>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>Managing Cookies</h3>
+                    <p>You can control and/or delete cookies as you wish. You can delete all cookies that are already on your computer and you can set most browsers to prevent them from being placed.</p>
+                    <p>However, if you do this, you may have to manually adjust some preferences every time you visit our site and some services and functionalities may not work.</p>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>Third-Party Cookies</h3>
+                    <p>Our website may use third-party services that may place their own cookies on your device. We have no control over these cookies.</p>
+                </div>
+                
+                <div class="policy-section">
+                    <h3>Changes to This Cookie Policy</h3>
+                    <p>We may update this Cookie Policy from time to time. We will notify you of any changes by posting the new Cookie Policy on this page and updating the "Last updated" date.</p>
+                </div>
+                
+                <div class="contact-info-box">
+                    <h4>Contact Us</h4>
+                    <p>If you have any questions about our use of cookies, please contact us:</p>
+                    <p><strong>Northern Engineering Consortium Pvt Ltd</strong><br>
+                    Website: northernsustain.com<br>
+                    Sri Lanka</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error Message Alert -->
+    <div id="message-alert" class="message-alert">
+        <div class="bg-white rounded-xl shadow-2xl p-4 md:p-6 border-l-4 border-green-500">
+            <div class="flex items-start">
+                <div class="h-8 w-8 md:h-10 md:w-10 bg-green-100 rounded-full flex items-center justify-center mr-3 md:mr-4">
+                    <i class="fas fa-check text-green-600 text-sm md:text-base"></i>
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-bold text-gray-800 mb-1 text-sm md:text-base">Message Sent!</h4>
+                    <p class="text-gray-600 text-xs md:text-sm">Thank you for contacting us. We'll get back to you within 24 hours.</p>
+                </div>
+                <button class="ml-3 md:ml-4 text-gray-400 hover:text-gray-600" id="close-alert">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle - MATCHING CAREERS PAGE
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuSpans = mobileMenuButton.querySelectorAll('span');
+            
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('open');
+                    
+                    // Animate hamburger to X - MATCHING CAREERS PAGE
+                    if (mobileMenu.classList.contains('open')) {
+                        menuSpans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                        menuSpans[1].style.opacity = '0';
+                        menuSpans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+                    } else {
+                        menuSpans[0].style.transform = 'none';
+                        menuSpans[1].style.opacity = '1';
+                        menuSpans[2].style.transform = 'none';
+                    }
+                });
+                
+                // Close menu when clicking on links
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.remove('open');
+                        menuSpans[0].style.transform = 'none';
+                        menuSpans[1].style.opacity = '1';
+                        menuSpans[2].style.transform = 'none';
+                    });
+                });
+            }
+
+            // Smooth scrolling with proper offset for mobile
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#' || href.startsWith('#')) {
+                        e.preventDefault();
+                        
+                        // For modal links, handle differently
+                        if (href === '#application-modal') {
+                            const modal = document.getElementById('application-modal');
+                            if (modal) {
+                                modal.style.display = 'flex';
+                                document.body.style.overflow = 'hidden';
+                            }
+                            return;
+                        }
+                        
+                        const targetElement = document.querySelector(href);
+                        if (targetElement) {
+                            // Calculate offset based on header height and device type
+                            const headerHeight = document.querySelector('header').offsetHeight;
+                            const isMobile = window.innerWidth <= 768;
+                            const offset = isMobile ? headerHeight + 20 : headerHeight;
+                            const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - offset;
+                            
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: 'smooth'
+                            });
+                            
+                            // Close mobile menu if open
+                            if (mobileMenu && mobileMenu.classList.contains('open')) {
+                                mobileMenu.classList.remove('open');
+                                menuSpans[0].style.transform = 'none';
+                                menuSpans[1].style.opacity = '1';
+                                menuSpans[2].style.transform = 'none';
+                            }
+                        }
+                    }
+                });
+            });
+
+            // Animation observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            // Observe all animated elements
+            document.querySelectorAll('.fade-up, .fade-in, .slide-left, .slide-right').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Sticky navigation on scroll
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (header) {
+                    if(window.scrollY > 50) {
+                        header.classList.add('shadow-lg', 'py-2');
+                        header.classList.remove('py-3');
+                    } else {
+                        header.classList.remove('shadow-lg', 'py-2');
+                        header.classList.add('py-3');
+                    }
+                }
+            });
+
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    // Close mobile menu on desktop
+                    if (mobileMenu && mobileMenu.classList.contains('open')) {
+                        mobileMenu.classList.remove('open');
+                        menuSpans[0].style.transform = 'none';
+                        menuSpans[1].style.opacity = '1';
+                        menuSpans[2].style.transform = 'none';
+                    }
+                }
+            });
+
+            // Initialize animations for hero section
+            setTimeout(() => {
+                const hero = document.querySelector('.contact-hero .fade-up');
+                if(hero) {
+                    hero.classList.add('visible');
+                }
+            }, 100);
+
+            // MODAL FUNCTIONALITY INITIALIZATION (FROM CAREERS PAGE)
+            initModalFunctionality();
+
+            // Initialize counter animations
+            initCounters();
+
+            // Initialize form submission
+            initFormSubmission();
+
+            // Initialize FAQ
+            initFAQ();
+
+            // Preload logo images
+            preloadLogoImages();
+        });
+
+        // Preload logo images
+        function preloadLogoImages() {
+            const headerLogo = document.querySelector('.logo-img');
+            const footerLogo = document.querySelector('.footer-logo-img');
+            
+            if (headerLogo) {
+                const img = new Image();
+                img.src = headerLogo.src;
+                img.onload = function() {
+                    console.log('Header logo loaded successfully');
+                };
+                img.onerror = function() {
+                    console.log('Header logo failed to load, showing fallback');
+                    document.getElementById('header-logo-fallback').style.display = 'flex';
+                };
+            }
+            
+            if (footerLogo) {
+                const img = new Image();
+                img.src = footerLogo.src;
+                img.onload = function() {
+                    console.log('Footer logo loaded successfully');
+                };
+                img.onerror = function() {
+                    console.log('Footer logo failed to load, showing fallback');
+                    document.getElementById('footer-logo-fallback').style.display = 'flex';
+                };
+            }
+        }
+
+        // Initialize counter animations
+        function initCounters() {
+            const counters = document.querySelectorAll('.counter');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        const duration = 2000;
+                        const step = target / (duration / 16);
+                        let current = 0;
+                        
+                        const updateCounter = () => {
+                            current += step;
+                            if (current >= target) {
+                                counter.textContent = target;
+                            } else {
+                                counter.textContent = Math.floor(current);
+                                requestAnimationFrame(updateCounter);
+                            }
+                        };
+                        
+                        updateCounter();
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            counters.forEach(counter => {
+                observer.observe(counter);
+            });
+        }
+
+        // Initialize form submission
+        function initFormSubmission() {
+            const contactForm = document.getElementById('contact-form');
+            const messageAlert = document.getElementById('message-alert');
+            const closeAlert = document.getElementById('close-alert');
+
+            if (contactForm && messageAlert) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Simple validation
+                    let isValid = true;
+                    const requiredFields = contactForm.querySelectorAll('[required]');
+                    
+                    requiredFields.forEach(field => {
+                        if(!field.value.trim()) {
+                            field.classList.add('error');
+                            isValid = false;
+                        } else {
+                            field.classList.remove('error');
+                        }
+                    });
+                    
+                    if(!isValid) {
+                        // Shake form for error indication
+                        contactForm.classList.add('shake');
+                        setTimeout(() => {
+                            contactForm.classList.remove('shake');
+                        }, 500);
+                        
+                        // Show error message
+                        showMessage('Please fill in all required fields', 'error');
+                        return;
+                    }
+                    
+                    // Show success message
+                    showMessage('Message sent successfully! We\'ll respond within 24 hours.', 'success');
+                    
+                    // Reset form after 2 seconds
+                    setTimeout(() => {
+                        contactForm.reset();
+                    }, 2000);
+                    
+                    // In a real application, you would submit the form data to a server here
+                    console.log('Contact form submitted successfully');
+                });
+
+                if (closeAlert) {
+                    closeAlert.addEventListener('click', () => {
+                        messageAlert.classList.remove('show');
+                    });
+                }
+            }
+        }
+
+        // Show message alert
+        function showMessage(text, type) {
+            const messageAlert = document.getElementById('message-alert');
+            const alertContent = messageAlert.querySelector('div');
+            const icon = alertContent.querySelector('i');
+            const border = alertContent.querySelector('.border-l-4');
+            const title = alertContent.querySelector('h4');
+            const message = alertContent.querySelector('p');
+            
+            // Update content based on type
+            if (type === 'error') {
+                alertContent.classList.remove('border-green-500');
+                alertContent.classList.add('border-red-500');
+                icon.classList.remove('fa-check', 'text-green-600');
+                icon.classList.add('fa-exclamation-circle', 'text-red-600');
+                icon.parentElement.classList.remove('bg-green-100');
+                icon.parentElement.classList.add('bg-red-100');
+                title.textContent = 'Error!';
+            } else {
+                alertContent.classList.remove('border-red-500');
+                alertContent.classList.add('border-green-500');
+                icon.classList.remove('fa-exclamation-circle', 'text-red-600');
+                icon.classList.add('fa-check', 'text-green-600');
+                icon.parentElement.classList.remove('bg-red-100');
+                icon.parentElement.classList.add('bg-green-100');
+                title.textContent = 'Success!';
+            }
+            
+            message.textContent = text;
+            messageAlert.classList.add('show');
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                messageAlert.classList.remove('show');
+            }, 5000);
+        }
+
+        // Initialize FAQ
+        function initFAQ() {
+            document.querySelectorAll('.faq-question').forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.closest('.faq-item').querySelector('.faq-answer');
+                    const icon = question.querySelector('i');
+                    
+                    // Toggle answer
+                    answer.classList.toggle('hidden');
+                    
+                    // Rotate icon
+                    if(answer.classList.contains('hidden')) {
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+        }
+
+        // MODAL FUNCTIONALITY (FROM CAREERS PAGE)
+        function initModalFunctionality() {
+            // Modal functions
+            window.openModal = function(modalId) {
+                const modal = document.getElementById(modalId);
+                if(modal) {
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    
+                    // Add smooth entrance animation
+                    setTimeout(() => {
+                        modal.style.opacity = '1';
+                    }, 10);
+                }
+            };
+            
+            window.closeModal = function(modalId) {
+                const modal = document.getElementById(modalId);
+                if(modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            };
+            
+            // Close modal when clicking outside content
+            document.querySelectorAll('.policy-modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if(e.target === this) {
+                        closeModal(this.id);
+                    }
+                });
+            });
+            
+            // Close modal with Escape key
+            document.addEventListener('keydown', function(e) {
+                if(e.key === 'Escape') {
+                    const activeModal = document.querySelector('.policy-modal.active');
+                    if(activeModal) {
+                        closeModal(activeModal.id);
+                    }
+                }
+            });
+            
+            // Add click event listeners to footer policy links
+            document.querySelectorAll('.modal-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const modalId = this.getAttribute('data-modal');
+                    if (modalId) {
+                        openModal(modalId);
+                    }
+                });
+            });
+            
+            // Add touch events for mobile swipe to close
+            let touchStartY = 0;
+            let touchEndY = 0;
+            
+            document.querySelectorAll('.policy-modal .modal-content').forEach(content => {
+                content.addEventListener('touchstart', function(e) {
+                    touchStartY = e.changedTouches[0].screenY;
+                });
+                
+                content.addEventListener('touchend', function(e) {
+                    touchEndY = e.changedTouches[0].screenY;
+                    
+                    // If user swiped down significantly, close the modal
+                    if (touchEndY - touchStartY > 100) {
+                        const modal = this.closest('.policy-modal');
+                        if (modal) {
+                            closeModal(modal.id);
+                        }
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
